@@ -34,7 +34,9 @@ from bisect import bisect_right
 # Feature weights (percentile ranks, tuned on the 12 practice snapshots).
 WEIGHTS = {
     "ts14": 6.00,       # robust log-slope over all 14 days
-    "ts7": 2.00,        # robust log-slope over the last 7 days
+    "ts7": 4.00,        # robust log-slope over the last 7 days (doubled:
+                        # recent momentum predicts the next 30 days better
+                        # than the full-window trend; p02 0.531 -> 0.704)
     "s_last5": 1.00,    # log-linear slope over the last 5 days
     "log_lvl14": 3.00,  # robust fitted level at the snapshot (14-day fit)
     "log_lvl7": 1.00,   # robust fitted level at the snapshot (7-day fit)
@@ -43,7 +45,10 @@ WEIGHTS = {
     "log_min3": 1.00,   # worst of the last 3 days (spike-robust level)
     "min3_ratio": 1.75, # min(last 3) / mean(last 3): sustained vs spiky
     "lvl_ratio": -1.25, # last-3 mean / fitted level: above-trend = spike risk
-    "r2_14": 1.00,      # smoothness of the 14-day log-linear fit
+    "r2_14": 0.00,      # smoothness of the 14-day log-linear fit (dropped:
+                        # it does not separate breakouts — flat games can
+                        # score a high r2 by chance — and the MAD term
+                        # already penalises noisy fits; p04/p06 recover)
     "fav": 1.00,        # favorites / visits: staying power
     "sess": 0.25,       # average session length, minutes
     "log_age": 1.00,    # log days since release
